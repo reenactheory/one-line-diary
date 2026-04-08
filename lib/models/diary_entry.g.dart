@@ -20,13 +20,14 @@ class DiaryEntryAdapter extends TypeAdapter<DiaryEntry> {
       weatherDescription: fields[3] as String,
       temperature: fields[4] as double,
       weatherMain: fields[5] as String,
+      location: fields[6] as String? ?? '',
     );
   }
 
   @override
   void write(BinaryWriter writer, DiaryEntry obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.text)
       ..writeByte(1)
@@ -38,7 +39,9 @@ class DiaryEntryAdapter extends TypeAdapter<DiaryEntry> {
       ..writeByte(4)
       ..write(obj.temperature)
       ..writeByte(5)
-      ..write(obj.weatherMain);
+      ..write(obj.weatherMain)
+      ..writeByte(6)
+      ..write(obj.location);
   }
 
   @override

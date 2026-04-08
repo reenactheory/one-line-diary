@@ -22,6 +22,9 @@ class DiaryEntry extends HiveObject {
   @HiveField(5)
   final String weatherMain;
 
+  @HiveField(6)
+  final String location;
+
   DiaryEntry({
     required this.text,
     required this.date,
@@ -29,5 +32,6 @@ class DiaryEntry extends HiveObject {
     required this.weatherDescription,
     required this.temperature,
     required this.weatherMain,
+    this.location = '',
   });
 }

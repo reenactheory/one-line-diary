@@ -51,6 +51,7 @@ class _WriteScreenState extends State<WriteScreen>
       weatherDescription: _weather!.description,
       temperature: _weather!.temperature,
       weatherMain: _weather!.main,
+      location: _weather!.location,
     );
     await _diaryService.addEntry(entry);
     if (mounted) Navigator.pop(context, true);

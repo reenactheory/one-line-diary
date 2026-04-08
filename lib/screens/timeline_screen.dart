@@ -559,11 +559,16 @@ class _GlassCard extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(width: 12),
-                      Text(
-                        entry.weatherDescription,
-                        style: GoogleFonts.notoSansKr(
-                          fontSize: 12,
-                          color: Colors.white.withValues(alpha: 0.4),
+                      Flexible(
+                        child: Text(
+                          entry.location.isNotEmpty
+                              ? '${entry.weatherDescription} · ${entry.location}'
+                              : entry.weatherDescription,
+                          style: GoogleFonts.notoSansKr(
+                            fontSize: 11,
+                            color: Colors.white.withValues(alpha: 0.4),
+                          ),
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       const Spacer(),

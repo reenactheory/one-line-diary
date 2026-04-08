@@ -7,12 +7,14 @@ class WeatherData {
   final String description;
   final double temperature;
   final String main;
+  final String location;
 
   WeatherData({
     required this.icon,
     required this.description,
     required this.temperature,
     required this.main,
+    required this.location,
   });
 
   String get emoji {
@@ -41,23 +43,27 @@ class WeatherData {
 }
 
 class WeatherService {
-  // Free tier OpenWeatherMap API key - users should replace with their own
-  static const String _apiKey = 'YOUR_API_KEY';
+  static const String _apiKey = '9c05eb1718b8f3821754fdf82477a6bf';
   static const String _baseUrl =
       'https://api.openweathermap.org/data/2.5/weather';
+
+  // Default fallback: Seoul
+  static const _defaultLat = 37.5665;
+  static const _defaultLon = 126.9780;
 
   Future<WeatherData?> getCurrentWeather() async {
     try {
       final position = await _getPosition();
-      if (position == null) return _fallbackWeather();
+      final lat = position?.latitude ?? _defaultLat;
+      final lon = position?.longitude ?? _defaultLon;
 
       final url = Uri.parse(
-        '$_baseUrl?lat=${position.latitude}&lon=${position.longitude}'
+        '$_baseUrl?lat=$lat&lon=$lon'
         '&appid=$_apiKey&units=metric&lang=kr',
       );
 
       final response = await http.get(url).timeout(
-        const Duration(seconds: 5),
+        const Duration(seconds: 10),
       );
 
       if (response.statusCode == 200) {
@@ -70,6 +76,7 @@ class WeatherService {
           description: weather['description'],
           temperature: temp,
           main: weather['main'],
+          location: data['name'] ?? '',
         );
       }
     } catch (_) {}
@@ -83,6 +90,7 @@ class WeatherService {
       description: '날씨 정보 없음',
       temperature: 0,
       main: 'Clear',
+      location: '',
     );
   }
 
